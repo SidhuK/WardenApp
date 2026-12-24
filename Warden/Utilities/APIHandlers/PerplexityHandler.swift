@@ -16,6 +16,9 @@ class PerplexityHandler: BaseAPIHandler {
         request.httpMethod = "POST"
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        if baseURL.host?.lowercased() == "api.perplexity.ai" {
+            request.setValue("warden", forHTTPHeaderField: "X-Pplx-Integration")
+        }
 
         let expandedMessages = requestMessages.map { message -> [String: String] in
             var updated = message
